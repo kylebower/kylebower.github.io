@@ -1,0 +1,220 @@
+/* Kyle Bower — faculty website
+   Plain CSS, no build step. Colours follow U of T navy. */
+
+:root {
+  --navy: #002a5c;
+  --navy-light: #1e3765;
+  --accent: #008bb0;
+  --ink: #1f2933;
+  --muted: #5b6672;
+  --rule: #dde3ea;
+  --bg: #ffffff;
+  --bg-soft: #f5f7fa;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --max: 960px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { color: var(--navy); }
+
+h1, h2, h3 { font-family: var(--serif); color: var(--navy); line-height: 1.25; font-weight: 600; }
+h1 { font-size: 2.3rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.55rem; margin: 2.5rem 0 1rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 1px 0 rgba(0,0,0,.15);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: .01em;
+}
+.brand:hover { color: #fff; }
+.site-nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+.site-nav a {
+  color: #d6e0ee;
+  text-decoration: none;
+  padding: .45rem .8rem;
+  border-radius: 4px;
+  font-size: .95rem;
+}
+.site-nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
+.site-nav a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.16); }
+
+/* ---------- Main ---------- */
+main { flex: 1; padding: 3rem 0 4rem; }
+
+.page-title { margin-bottom: .5rem; }
+.lede { font-size: 1.15rem; color: var(--muted); margin-top: 0; }
+
+/* Home hero */
+.hero {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.portrait {
+  width: 220px;
+  aspect-ratio: 335 / 393;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--navy-light);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 4rem;
+}
+.portrait { position: relative; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.role { font-size: 1.1rem; margin: .2rem 0 0; color: var(--ink); }
+.dept { margin: 0 0 1.25rem; color: var(--muted); }
+
+.contact-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+.contact-list li { display: flex; gap: .75rem; margin: .3rem 0; }
+.contact-list .label {
+  min-width: 4.5rem;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  padding-top: .2rem;
+}
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1rem; }
+.card {
+  display: block;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.25rem 1.25rem 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bg);
+  transition: border-color .15s, box-shadow .15s;
+}
+.card:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(0,42,92,.08); color: var(--ink); }
+.card h3 { margin: 0 0 .35rem; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.tags li { background: var(--bg-soft); border: 1px solid var(--rule); border-radius: 999px; padding: .15rem .8rem; font-size: .92rem; }
+
+/* Course list */
+.course { border-left: 3px solid var(--navy); padding: .2rem 0 .2rem 1rem; margin: 1rem 0; }
+.course h3 { margin: 0; }
+.course .meta { color: var(--muted); font-size: .92rem; margin: 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: .96rem; margin: .5rem 0 1.5rem; }
+th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td.code { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 600; }
+td.term { white-space: nowrap; color: var(--muted); }
+
+.pub { margin: 1rem 0; }
+.pub .title { font-weight: 600; }
+.pub .meta { color: var(--muted); font-size: .95rem; }
+
+.btn {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  padding: .6rem 1.2rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.btn:hover { background: var(--accent); color: #fff; }
+
+/* Placeholder: anything Kyle still needs to fill in.
+   Search the HTML for "PLACEHOLDER" to find every one. */
+.placeholder {
+  background: #fff8e1;
+  border: 1px dashed #e0a800;
+  border-radius: 4px;
+  padding: .6rem .9rem;
+  color: #6b4e00;
+  font-size: .95rem;
+}
+span.placeholder { padding: .05rem .4rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--rule); background: var(--bg-soft); color: var(--muted); font-size: .9rem; }
+.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.site-footer a { color: var(--muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.9rem; }
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .portrait { width: 160px; }
+  .cards { grid-template-columns: 1fr; }
+  .site-header { position: static; }
+  .site-header .wrap { padding-top: .6rem; padding-bottom: .6rem; }
+  .site-nav { margin-left: -.8rem; }
+}
+
+@media print {
+  .site-header, .site-footer { display: none; }
+  .placeholder { display: none; }
+  a { color: inherit; }
+}
+
+/* Keep columns aligned across the course tables */
+table.courses { table-layout: fixed; }
+table.courses th:nth-child(1) { width: 32%; }
+table.courses th:nth-child(2) { width: 16%; }
+@media (max-width: 760px) {
+  table.courses { table-layout: auto; }
+  table.courses th:nth-child(1), table.courses th:nth-child(2) { width: auto; }
+}
+
+/* Course coordinator marker */
+.coord { color: var(--accent); font-weight: 700; margin-left: .1rem; }
+.legend { font-size: .9rem; color: var(--muted); margin: .25rem 0 1rem; }
+
+/* Embedded interactive map */
+.embed { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 1rem 0 .5rem; }
+.embed iframe { display: block; width: 100%; height: 640px; border: 0; }
+@media (max-width: 760px) { .embed iframe { height: 75vh; } }

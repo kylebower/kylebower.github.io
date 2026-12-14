@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. George campus map</title>
+<meta name="claude:search" content="An interactive map of the University of Toronto St. George campus with every building labelled by its two-letter building code. Search or browse the building index beside the map, click a building to see its full name and address, and zoom to read street names. Drawn as a clean navy-on-white campus plan, like a printed university campus map with a grid legend.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a2e);--ink:light-dark(#14213d,#e8edf6);--mute:light-dark(#566079,#9aa6bd);
+--navy:#1e3765;--bld:light-dark(#1e3765,#6f93d6);--bldtxt:light-dark(#fff,#0f1a2e);
+--land:light-dark(#f4f2ec,#16223a);--ctx:light-dark(#dcd9d1,#263450);--ctxline:light-dark(#c9c5bb,#31415f);
+--uni:light-dark(#b9c6de,#3a4d74);--new:#f2b705;--green:light-dark(#d5e6c8,#1e3a2c);--campus:light-dark(#ebeef5,#1a2843);
+--road:light-dark(#ffffff,#2d3c5c);--roadedge:light-dark(#cfcabf,#0b1425);--path:light-dark(#bdb7aa,#41537a);
+--line:light-dark(#e2e5ec,#24324d);--sel:#00a1e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+header{grid-column:1/-1;background:var(--navy);color:#fff;padding:12px max(16px,2vw);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+h1{font:700 clamp(24px,3.2vw,36px)/1.05 "Barlow Condensed",sans-serif;margin:0}
+header p{margin:0;font-size:15px;opacity:.85}
+aside{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+.tools{padding:12px 16px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,li:focus-visible{outline:3px solid var(--sel);outline-offset:1px}
+.count{font-size:14px;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0 0 16px;overflow-y:auto;flex:1}
+li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:7px 16px;cursor:pointer;min-height:44px}
+li:hover,li.on{background:var(--campus)}
+li .c{font:700 18px/1 "Barlow Condensed",sans-serif;background:var(--bld);color:var(--bldtxt);border-radius:5px;text-align:center;padding:5px 0}
+li .n{font-weight:600;line-height:1.25}
+li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+li.miss .c{background:transparent;color:var(--mute);border:1.5px dashed var(--mute)}
+h2{font:700 15px/1 "Source Sans 3",sans-serif;color:var(--mute);margin:14px 16px 4px}
+#map{background:var(--land);position:relative}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;color:var(--mute);z-index:500;pointer-events:none}
+.leaflet-container{font:inherit;background:var(--land)}
+.lbl{background:none;border:0;box-shadow:none;padding:0;font:700 13px/1 "Barlow Condensed",sans-serif;color:var(--bldtxt);text-shadow:0 0 2px var(--bld),0 0 2px var(--bld)}
+.lbl::before{display:none}
+.rl{background:none;border:0;box-shadow:none;padding:0;font:600 12px/1 "Source Sans 3",sans-serif;color:var(--mute);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land);white-space:nowrap}
+.rl::before{display:none}
+.ol{background:none;border:0;box-shadow:none;padding:0;font:600 12px/1.1 "Source Sans 3",sans-serif;color:var(--ink);opacity:.75;text-align:center;white-space:normal;width:110px;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
+.ol::before{display:none}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.leaflet-popup-content{margin:12px 16px;font-size:15px}
+.pc{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--bld)}
+.pn{font-weight:700;font-size:17px;line-height:1.2;margin:2px 0}
+.pa{color:var(--mute)}
+.tag{display:inline-block;margin-top:6px;font-size:13px;background:var(--new);color:#14213d;border-radius:4px;padding:1px 6px;font-weight:600}
+.key{position:absolute;right:10px;bottom:22px;z-index:600;background:var(--bg);border-radius:8px;padding:8px 12px;font-size:13px;box-shadow:0 1px 6px #0003;display:grid;gap:3px}
+.key span{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.leaflet-control-zoom a{background:var(--bg);color:var(--ink);width:36px;height:36px;line-height:36px}
+.leaflet-control-attribution{font-size:11px;background:color-mix(in srgb,var(--bg) 80%,transparent)!important;color:var(--mute)}
+.leaflet-control-attribution a{color:inherit}
+@media(max-width:760px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 58vh minmax(0,1fr);height:auto;min-height:100%}
+#map{grid-row:2}aside{grid-row:3;border-right:0;border-top:1px solid var(--line)}ul{overflow:visible}.key{display:none}}
+</style>
+</head>
+<body>
+<header><h1>University of Toronto, St. George campus</h1><p>Building codes, 2026. Footprints from OpenStreetMap; codes from U of T's official campus map.</p></header>
+<aside>
+<div class="tools">
+<input id="q" type="search" placeholder="Search a code, name or address" autocomplete="off" aria-label="Search buildings">
+<select id="grp" aria-label="Filter by college or group"><option value="">All buildings</option></select>
+<div class="count" id="count"></div>
+</div>
+<ul id="list" aria-label="Building index"></ul>
+</aside>
+<div id="map"><div id="load">Loading campus map…</div>
+<div class="key"><div><span style="background:var(--bld)"></span>Coded U of T building</div><div><span style="background:var(--uni)"></span>Other university building</div><div><span style="background:var(--ctx)"></span>Other building</div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const OLD=new Set('AB AD AH AN AP BA BC BF BI BL BN BR BS BT BW CA CB CE CG CH CM CN CO CR CS CU CX DA DC DN DR EA EH EJ EM EP ER ES EX FA FC FE FG FH FI GA GB GC GD GE GI GM GO GR GS GU HA HH HI HS HU IA IN IR IS JH JP KL KP KS KX LA LB LC LG LI LM LW M2 MA MB MC ME MG MK ML MM MO MP MR MS MU NB NC NF NL NR OA OH OI PB PG PI PR PT RB RG RJ RL RM RS RT RU RW SA SB SC SD SF SI SK SM SO SR SS SU TC TF TH TR TT UB UC UP VA VC VI VP WA WB WE WI WO WR WS WT WW WY XG ZC'.split(' '));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=n=>{const e=document.createElement('i');e.style.color='var('+n+')';e.style.display='none';document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+const map=L.map('map',{zoomSnap:.5,minZoom:14,maxZoom:20,preferCanvas:true}).setView([43.6625,-79.3965],16);
+map.attributionControl.setPrefix(false).addAttribution('Footprints &amp; streets © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors via <a href="https://overturemaps.org">Overture Maps</a> · Codes: <a href="https://map.utoronto.ca">U of T</a>');
+const load=document.getElementById('load');
+const color=()=>({bld:css('--bld'),ctx:css('--ctx'),ctxline:css('--ctxline'),uni:css('--uni'),green:css('--green'),campus:css('--campus'),road:css('--road'),edge:css('--roadedge'),path:css('--path'),sel:css('--sel'),bldtxt:css('--bldtxt')});
+let C=color();
+const W={primary:9,secondary:8,tertiary:7,residential:5.5,unclassified:5,living_street:4,pedestrian:4,service:2.5};
+let layers=[],coded={},byCode={},sel=null;
+function draw(d){
+  const green=L.geoJSON(d.green,{interactive:false,style:f=>f.properties.c==='campus'?{stroke:false,fillColor:C.campus,fillOpacity:1}:{stroke:false,fillColor:C.green,fillOpacity:1}}).addTo(map);
+  green.eachLayer(l=>{if(l.feature.properties.c==='campus')l.bringToBack()});
+  const roadsCase=L.geoJSON(d.roads.filter(f=>f.properties.c!=='footway'),{interactive:false,style:f=>({color:C.edge,weight:(W[f.properties.c]||3)+1.5,lineCap:'round'})}).addTo(map);
+  const paths=L.geoJSON(d.roads.filter(f=>f.properties.c==='footway'),{interactive:false,style:{color:C.path,weight:1,dashArray:'2 3'}}).addTo(map);
+  const roads=L.geoJSON(d.roads.filter(f=>f.properties.c!=='footway'),{interactive:false,style:f=>({color:C.road,weight:W[f.properties.c]||3,lineCap:'round'})}).addTo(map);
+  const ctx=L.geoJSON(d.ctx,{style:f=>({color:C.ctxline,weight:.6,fillColor:f.properties.u?C.uni:C.ctx,fillOpacity:1}),onEachFeature:(f,l)=>{if(f.properties.n)l.bindTooltip(esc(f.properties.n)+(f.properties.u===2?' (U of T, no code listed yet)':''),{sticky:true})}}).addTo(map);
+  layers=[[green,f=>f.properties.c==='campus'?{fillColor:C.campus}:{fillColor:C.green}],[roadsCase,()=>({color:C.edge})],[paths,()=>({color:C.path})],[roads,()=>({color:C.road})],[ctx,f=>({color:C.ctxline,fillColor:f.properties.u?C.uni:C.ctx})]];
+  // street labels: longest piece per street name within view grid
+  const seen={};
+  const rl=L.layerGroup();
+  for(const f of d.roads){const n=f.properties.n;if(!n||!(W[f.properties.c]>=5))continue;
+    const cs=f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates;
+    for(const c of cs){if(c.length<2)continue;const a=c[0],b=c[c.length-1];const len=Math.hypot((a[0]-b[0])*0.72,a[1]-b[1]);if(len<0.0012)continue;
+      const m=c[Math.floor(c.length/2)];const key=n+'|'+Math.round(m[0]*250)+'|'+Math.round(m[1]*350);if(seen[key])continue;seen[key]=1;
+      rl.addLayer(L.tooltip({permanent:true,direction:'center',className:'rl',interactive:false}).setLatLng([m[1],m[0]]).setContent(esc(n)));}}
+  // other university names
+  const ol=L.layerGroup();
+  for(const f of d.ctx){if(f.properties.u!==2)continue;const c=L.geoJSON(f).getBounds().getCenter();ol.addLayer(L.tooltip({permanent:true,direction:'center',className:'ol',interactive:false}).setLatLng(c).setContent(esc(f.properties.n)));}
+  const lbl=L.layerGroup();
+  const cl=L.geoJSON(d.coded,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:6}),style:()=>({color:C.bld,weight:1,fillColor:C.bld,fillOpacity:1}),onEachFeature:(f,l)=>{const p=f.properties;(coded[p.code]=coded[p.code]||[]).push(l);byCode[p.code]=p;l.on('click',()=>select(p.code,false));}}).addTo(map);
+  layers.push([cl,f=>sel===f.properties.code?{color:C.sel,fillColor:C.bld,weight:4}:{color:C.bld,fillColor:C.bld,weight:1}]);
+  // one label per code at its largest polygon
+  for(const code in coded){let best=null,ba=-1;for(const l of coded[code]){if(!l.getBounds){best=l;break}const b=l.getBounds();const a=(b.getNorth()-b.getSouth())*(b.getEast()-b.getWest());if(a>ba){ba=a;best=l}}
+    const p=poi(best.feature.geometry);lbl.addLayer(L.tooltip({permanent:true,direction:'center',className:'lbl',interactive:false}).setLatLng([p[1],p[0]]).setContent(esc(code)));}
+  function zoomVis(){const z=map.getZoom();(z>=15.5?lbl.addTo(map):lbl.remove());(z>=16.5?rl.addTo(map):rl.remove());(z>=17?ol.addTo(map):ol.remove())}
+  map.on('zoomend',zoomVis);zoomVis();
+  map.setView([43.6635,-79.3962],16);
+  load.remove();
+}
+// visual centre: centroid of largest ring, nudged inside via horizontal scan
+function poi(g){if(g.type==='Point')return g.coordinates;const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;let best=polys[0],ba=0;for(const p of polys){const a=Math.abs(area(p[0]));if(a>ba){ba=a;best=p}}
+  const r=best[0];let ys=r.map(c=>c[1]);const y0=Math.min(...ys),y1=Math.max(...ys);let top=null;
+  for(let k=1;k<10;k++){const y=y0+(y1-y0)*k/10;const xs=[];for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=[r[i],r[j]];if((a[1]>y)!==(b[1]>y))xs.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]))}xs.sort((a,b)=>a-b);
+    for(let i=0;i+1<xs.length;i+=2){const w=xs[i+1]-xs[i];const s=w*(1-Math.abs(k-5)/6);if(!top||s>top[0])top=[s,(xs[i]+xs[i+1])/2,y]}}
+  return top?[top[1],top[2]]:r[0]}
+function area(r){let s=0;for(let i=0,j=r.length-1;i<r.length;j=i++)s+=(r[j][0]-r[i][0])*(r[j][1]+r[i][1]);return s/2}
+// index
+const listEl=document.getElementById('list'),q=document.getElementById('q'),grp=document.getElementById('grp'),count=document.getElementById('count');
+let ROWS=[];
+function render(){const t=q.value.trim().toLowerCase(),g=grp.value;
+  const rows=ROWS.filter(r=>(!g||r.group===g)&&(!t||r.code.toLowerCase()===t||(r.code+' '+r.name+' '+r.address).toLowerCase().includes(t)));
+  count.textContent=rows.length+' of '+ROWS.length+' buildings';
+  listEl.innerHTML=rows.map(r=>`<li tabindex="0" data-c="${esc(r.code)}" class="${byCode[r.code]?'':'miss'} ${sel===r.code?'on':''}"><span class="c">${esc(r.code)}</span><span class="n">${esc(r.name)}<small>${esc(r.address)}${r.group&&r.group!=='U of T'?' · '+esc(r.group):''}${byCode[r.code]?'':' · not drawn'}</small></span></li>`).join('');}
+listEl.addEventListener('click',e=>{const li=e.target.closest('li');if(li)select(li.dataset.c,true)});
+listEl.addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('li');if(li)select(li.dataset.c,true)}});
+q.addEventListener('input',()=>{render();const t=q.value.trim().toUpperCase();if(t.length===2&&byCode[t])select(t,true,true)});
+grp.addEventListener('change',render);
+function select(code,fly,keepList){sel=code;const p=ROWS.find(r=>r.code===code);restyle();
+  if(coded[code]){const fg=L.featureGroup(coded[code]);if(fly){const b=fg.getBounds();b.getNorth()===b.getSouth()?map.flyTo(b.getCenter(),18,{duration:.6}):map.flyToBounds(b,{maxZoom:18,duration:.6})}
+    const pt=poi(coded[code][0].feature.geometry);
+    L.popup({offset:[0,-4]}).setLatLng([pt[1],pt[0]]).setContent(`<div class="pc">${esc(code)}</div><div class="pn">${esc(p.name)}</div><div class="pa">${esc(p.address)}${p.group&&p.group!=='U of T'?'<br>'+esc(p.group):''}</div>`).openOn(map);}
+  if(!keepList)render();history.replaceState(null,'','#'+code.toLowerCase());
+  const li=listEl.querySelector(`li[data-c="${CSS.escape(code)}"]`);if(li){listEl.querySelectorAll('li.on').forEach(x=>x.classList.remove('on'));li.classList.add('on');li.scrollIntoView({block:'nearest'})}}
+function restyle(){C=color();for(const[g,fn]of layers)g.setStyle(fn)}
+new MutationObserver(restyle).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restyle);
+(async()=>{
+  // Data is loaded with <script> tags (not fetch) so the map also works when opened straight from disk.
+  const loadScript=src=>new Promise((ok,bad)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=bad;document.head.append(t)});
+  load.textContent='Loading campus map…';
+  await loadScript('data.js');await loadScript('index.js');
+  const d=window.CAMPUS_DATA;
+  const idx=window.CAMPUS_INDEX;
+  ROWS=idx;[...new Set(idx.map(r=>r.group))].sort().forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g==='U of T'?'Central U of T buildings':g;grp.append(o)});
+  draw(d);render();
+  const h=location.hash.slice(1).toUpperCase();if(byCode[h])select(h,true);
+})().catch(e=>{load.textContent='The map data did not load. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>
