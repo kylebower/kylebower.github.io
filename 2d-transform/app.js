@@ -5,7 +5,7 @@
   const PRESETS = [
     { name: "Identity", m: [1, 0, 0, 1], note: "Every nonzero vector is an eigenvector with λ = 1." },
     { name: "Scaling by 2", m: [2, 0, 0, 2], note: "A = 2I. Every nonzero vector is an eigenvector with λ = 2." },
-    { name: "Stretch (diagonal)", m: [2, 0, 0, 0.5], note: "A diagonal matrix: the eigenvectors are e₁ and e₂, and the eigenvalues are the diagonal entries." },
+    { name: "Stretch (diagonal)", m: [3, 0, 0, 2], note: "A diagonal matrix: the eigenvectors are e₁ and e₂, and the eigenvalues are the diagonal entries." },
     { name: "Rotation by 90°", m: [0, -1, 1, 0], note: "No real eigenvectors: every vector is turned. The eigenvalues are ±i." },
     { name: "Rotation by 30°", m: [0.866, -0.5, 0.5, 0.866], note: "A rotation keeps lengths and area (det = 1) but has no real eigenvectors." },
     { name: "Reflection across y = x", m: [0, 1, 1, 0], note: "det = −1, so orientation flips. Eigenvalue 1 on the mirror line, −1 perpendicular to it." },
