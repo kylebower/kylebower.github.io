@@ -150,6 +150,7 @@ th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(
 th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 td.code { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 600; }
 td.term { white-space: nowrap; color: var(--muted); }
+td.term.terms { white-space: normal; }
 
 .pub { margin: 1rem 0; }
 .pub .title { font-weight: 600; }
