@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear transformations of the plane</title>
+<meta name="description" content="Interactive demo: drag the basis vectors to build a 2×2 matrix, watch it transform the plane, and see its eigenvectors, eigenvalues and determinant.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Linear transformations of the plane</h1>
+  <p>Drag the tips of <b class="c-e1">Ae₁</b> and <b class="c-e2">Ae₂</b> (the columns of A), or type the entries. Drag <b class="c-x">x</b> to see where A sends it.</p>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Plane">
+    <canvas id="plane" role="img" aria-label="The plane, its image under the matrix A, and the eigenvectors of A"></canvas>
+    <div class="stage-tools">
+      <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+      <button type="button" id="zoomReset" aria-label="Reset view">⟲</button>
+    </div>
+    <div id="callout" class="callout" hidden></div>
+  </section>
+
+  <aside class="panel">
+    <div class="block">
+      <h2>Matrix</h2>
+      <div class="matrix-row">
+        <span class="mlabel">A =</span>
+        <div class="matrix" role="group" aria-label="Entries of A">
+          <input id="a" class="c-e1" type="number" step="0.1" inputmode="decimal" aria-label="Row 1, column 1">
+          <input id="b" class="c-e2" type="number" step="0.1" inputmode="decimal" aria-label="Row 1, column 2">
+          <input id="c" class="c-e1" type="number" step="0.1" inputmode="decimal" aria-label="Row 2, column 1">
+          <input id="d" class="c-e2" type="number" step="0.1" inputmode="decimal" aria-label="Row 2, column 2">
+        </div>
+      </div>
+      <label class="field">Example
+        <select id="preset">
+          <option value="">Choose an example…</option>
+        </select>
+      </label>
+      <p id="presetNote" class="note"></p>
+    </div>
+
+    <div class="block">
+      <h2>Animate</h2>
+      <div class="anim">
+        <button type="button" id="play">▶ Play</button>
+        <input id="t" type="range" min="0" max="1" step="0.01" value="1" aria-label="Animation progress, from the identity to A">
+      </div>
+      <p class="note">Slides the plane from the identity I to A, through (1−t)I + tA.</p>
+    </div>
+
+    <div class="block">
+      <h2>Readout</h2>
+      <dl class="readout" id="readout"></dl>
+    </div>
+
+    <div class="block">
+      <h2>Show</h2>
+      <div class="toggles">
+        <label><input type="checkbox" id="showGrid0" checked> Original grid</label>
+        <label><input type="checkbox" id="showGrid" checked> Transformed grid</label>
+        <label><input type="checkbox" id="showSquare" checked> Unit square (area = |det A|)</label>
+        <label><input type="checkbox" id="showEigen" checked> Eigenvectors</label>
+        <label><input type="checkbox" id="showX" checked> Test vector x and Ax</label>
+        <label><input type="checkbox" id="showShape"> Letter F (shows orientation)</label>
+      </div>
+      <label class="field">Snap when dragging
+        <select id="snap">
+          <option value="0">Off</option>
+          <option value="0.1">0.1</option>
+          <option value="0.5" selected>0.5</option>
+          <option value="1">1</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="block actions">
+      <button type="button" id="present">Presentation mode</button>
+      <button type="button" id="copyLink">Copy link to this matrix</button>
+      <span id="copied" class="note" aria-live="polite"></span>
+    </div>
+  </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
