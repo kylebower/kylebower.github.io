@@ -38,35 +38,44 @@
           <!--
             To add a video, put the .mp4 (and a .jpg poster frame) in the videos/ folder and copy this block inside the .videos div:
             <figure class="video">
+              <figcaption>
+                <span class="video-title">Video Title</span>
+                <span class="video-meta">M:SS</span>
+              </figcaption>
               <div class="video-frame">
                 <video controls preload="metadata" playsinline poster="videos/NAME.jpg">
                   <source src="videos/NAME.mp4" type="video/mp4">
                   <a href="videos/NAME.mp4">Download the video</a>
                 </video>
               </div>
-              <figcaption>Video title</figcaption>
             </figure>
             For a YouTube video, use this inside .video-frame instead of the video element:
             <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video title" loading="lazy" allowfullscreen></iframe>
           -->
           <div class="videos">
             <figure class="video">
+              <figcaption>
+                <span class="video-title">The Epsilon&ndash;Delta Definition of a Limit</span>
+                <span class="video-meta">2:30</span>
+              </figcaption>
               <div class="video-frame">
                 <video controls preload="metadata" playsinline poster="videos/epsilon-delta-definition.jpg">
                   <source src="videos/epsilon-delta-definition.mp4" type="video/mp4">
                   <a href="videos/epsilon-delta-definition.mp4">Download the video</a>
                 </video>
               </div>
-              <figcaption>The epsilon&ndash;delta definition of a limit</figcaption>
             </figure>
             <figure class="video">
+              <figcaption>
+                <span class="video-title">First Epsilon&ndash;Delta Proofs</span>
+                <span class="video-meta">2:25</span>
+              </figcaption>
               <div class="video-frame">
                 <video controls preload="metadata" playsinline poster="videos/first-epsilon-delta-proofs.jpg">
                   <source src="videos/first-epsilon-delta-proofs.mp4" type="video/mp4">
                   <a href="videos/first-epsilon-delta-proofs.mp4">Download the video</a>
                 </video>
               </div>
-              <figcaption>First epsilon&ndash;delta proofs</figcaption>
             </figure>
           </div>
         </section>
