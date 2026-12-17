@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos | Kyle Bower</title>
+  <meta name="description" content="Course videos for MAT148 and MAT223 by Kyle Bower, Department of Mathematics, University of Toronto.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kyle Bower</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="videos.html" aria-current="page">Videos</a>
+        <a href="cv.html">CV</a>
+        <a href="misc.html">Misc</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <h1 class="page-title">Videos</h1>
+      <p class="lede">Lecture and tutorial videos for my courses.</p>
+
+      <div class="tabs">
+        <div class="tab-list" role="tablist" aria-label="Courses">
+          <button type="button" role="tab" id="tab-mat148" aria-controls="mat148" aria-selected="true">MAT148</button>
+          <button type="button" role="tab" id="tab-mat223" aria-controls="mat223" aria-selected="false" tabindex="-1">MAT223</button>
+        </div>
+
+        <section class="tab-panel" role="tabpanel" id="mat148" aria-labelledby="tab-mat148" tabindex="0">
+          <h2>MAT148: Calculus I With Proofs</h2>
+          <!--
+            To add a video, put the .mp4 (and a .jpg poster frame) in the videos/ folder and copy this block inside the .videos div:
+            <figure class="video">
+              <div class="video-frame">
+                <video controls preload="metadata" playsinline poster="videos/NAME.jpg">
+                  <source src="videos/NAME.mp4" type="video/mp4">
+                  <a href="videos/NAME.mp4">Download the video</a>
+                </video>
+              </div>
+              <figcaption>Video title</figcaption>
+            </figure>
+            For a YouTube video, use this inside .video-frame instead of the video element:
+            <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video title" loading="lazy" allowfullscreen></iframe>
+          -->
+          <div class="videos">
+            <figure class="video">
+              <div class="video-frame">
+                <video controls preload="metadata" playsinline poster="videos/epsilon-delta-definition.jpg">
+                  <source src="videos/epsilon-delta-definition.mp4" type="video/mp4">
+                  <a href="videos/epsilon-delta-definition.mp4">Download the video</a>
+                </video>
+              </div>
+              <figcaption>The epsilon&ndash;delta definition of a limit</figcaption>
+            </figure>
+            <figure class="video">
+              <div class="video-frame">
+                <video controls preload="metadata" playsinline poster="videos/first-epsilon-delta-proofs.jpg">
+                  <source src="videos/first-epsilon-delta-proofs.mp4" type="video/mp4">
+                  <a href="videos/first-epsilon-delta-proofs.mp4">Download the video</a>
+                </video>
+              </div>
+              <figcaption>First epsilon&ndash;delta proofs</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="tab-panel" role="tabpanel" id="mat223" aria-labelledby="tab-mat223" tabindex="0" hidden>
+          <h2>MAT223: Linear Algebra I</h2>
+          <div class="videos">
+            <p class="placeholder">PLACEHOLDER: MAT223 videos will go here.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Kyle Bower</span>
+      <span><a href="https://www.math.toronto.edu/">Department of Mathematics</a>, University of Toronto</span>
+    </div>
+  </footer>
+
+  <script>
+    // Course tabs. Links like videos.html#mat223 open that tab directly.
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+        history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(tab, false); });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); select(next, true); }
+        });
+      });
+
+      var fromHash = document.getElementById('tab-' + location.hash.slice(1));
+      if (fromHash) select(fromHash, false);
+    })();
+  </script>
+</body>
+</html>
