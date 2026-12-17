@@ -248,10 +248,18 @@ table.courses th:nth-child(2) { width: 16%; }
 .tab-panel h2 { border-bottom: 0; margin-top: 1.5rem; }
 .tab-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-.videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-.videos .placeholder { grid-column: 1 / -1; margin: 0; }
-.video { margin: 0; }
-.video-frame { aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--bg-soft); }
+/* One video per row, sized to the window: as wide as the window allows,
+   but never so tall that it doesn't fit on screen with its caption. */
+.videos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+.videos .placeholder { margin: 0; }
+.video {
+  margin: 0;
+  width: min(calc(100vw - 4rem), calc((100vh - 10rem) * 16 / 9), 1600px);
+  min-width: min(100%, 320px);
+  /* centre on the window, even when wider than the page column */
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.video-frame { aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #000; }
 .video-frame iframe, .video-frame video { display: block; width: 100%; height: 100%; border: 0; }
 .video figcaption { font-size: .95rem; margin-top: .4rem; }
-@media (max-width: 760px) { .videos { grid-template-columns: 1fr; } }
