@@ -248,18 +248,19 @@ table.courses th:nth-child(2) { width: 16%; }
 .tab-panel h2 { border-bottom: 0; margin-top: 1.5rem; }
 .tab-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* One video per row, sized to the window: as wide as the window allows,
-   but never so tall that it doesn't fit on screen with its caption. */
-.videos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-.videos .placeholder { margin: 0; }
-.video {
-  margin: 0;
-  width: min(calc(100vw - 4rem), calc((100vh - 10rem) * 16 / 9), 1600px);
-  min-width: min(100%, 320px);
-  /* centre on the window, even when wider than the page column */
-  margin-left: 50%;
-  transform: translateX(-50%);
-}
+/* Topic list at the top of a course tab */
+.video-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.25rem; margin: 0 0 1rem; padding: .75rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.video-toc-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.video-toc a { text-decoration: none; font-weight: 500; }
+.video-toc a:hover { text-decoration: underline; }
+
+/* A topic section: heading, then its videos two to a row (one on phones). */
+.video-section { scroll-margin-top: 80px; }
+.video-section h3 { font-size: 1.35rem; margin: 2.5rem 0 1.1rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); }
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.videos .placeholder { grid-column: 1 / -1; margin: 0; }
+.video { margin: 0; }
+@media (max-width: 760px) { .videos { grid-template-columns: minmax(0, 1fr); } }
 .video-frame { aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #000; }
 .video-frame iframe, .video-frame video { display: block; width: 100%; height: 100%; border: 0; }
 .video figcaption {
@@ -269,5 +270,5 @@ table.courses th:nth-child(2) { width: 16%; }
   gap: 1rem;
   margin-bottom: .6rem;
 }
-.video-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
+.video-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
 .video-meta { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
