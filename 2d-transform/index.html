@@ -10,7 +10,7 @@
 <body>
 <header class="top">
   <h1>Linear transformations of the plane</h1>
-  <p>Drag the tips of <b class="c-e1">Ae₁</b> and <b class="c-e2">Ae₂</b> (the columns of A), or type the entries. Drag <b class="c-x">x</b> to see where A sends it.</p>
+  <p>Drag the tips of <b class="c-e1">Ae₁</b> and <b class="c-e2">Ae₂</b> (the columns of A), or type the entries.</p>
 </header>
 
 <main class="layout">
@@ -50,7 +50,7 @@
         <button type="button" id="play">▶ Play</button>
         <input id="t" type="range" min="0" max="1" step="0.01" value="1" aria-label="Animation progress, from the identity to A">
       </div>
-      <p class="note">Slides the plane from the identity I to A, through (1−t)I + tA.</p>
+      <p class="note" id="animNote">Slides the plane from the identity I to A, through (1−t)I + tA.</p>
     </div>
 
     <div class="block">
@@ -65,7 +65,7 @@
         <label><input type="checkbox" id="showGrid" checked> Transformed grid</label>
         <label><input type="checkbox" id="showSquare" checked> Unit square (area = |det A|)</label>
         <label><input type="checkbox" id="showEigen" checked> Eigenvectors</label>
-        <label><input type="checkbox" id="showX" checked> Test vector x and Ax</label>
+        <label><input type="checkbox" id="showX"> Test vector x and Ax</label>
         <label><input type="checkbox" id="showShape"> Letter F (shows orientation)</label>
       </div>
       <label class="field">Snap when dragging

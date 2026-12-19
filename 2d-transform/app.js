@@ -43,7 +43,27 @@
   const EPS = 1e-9;
   const near = (u, v, tol = 1e-7) => Math.abs(u - v) <= tol * Math.max(1, Math.abs(u), Math.abs(v));
   const mul = (M, v) => [M[0] * v[0] + M[1] * v[1], M[2] * v[0] + M[3] * v[1]];
-  const lerpM = (t) => [1 - t + t * S.A[0], t * S.A[1], t * S.A[2], 1 - t + t * S.A[3]];
+  // A = [[a, −b], [b, a]] with (a, b) ≠ (0, 0) is a rotation by θ scaled by r = √(a² + b²).
+  // Returns { r, th } for such a matrix, or null.
+  function rotationOf(A) {
+    const [a, b, c, d] = A;
+    if (!near(a, d) || !near(b, -c)) return null;
+    const r = Math.hypot(a, c);
+    if (r < EPS || Math.abs(c) < EPS * r) return null; // a scalar matrix: the straight path already works
+    return { r, th: Math.atan2(c, a) };
+  }
+  // The matrix at animation stage t: I at t = 0 and A at t = 1. A rotation (possibly scaled)
+  // turns through tθ while its scale goes from 1 to r; anything else follows (1 − t)I + tA.
+  function lerpM(t) {
+    const A = S.A;
+    if (t >= 1) return A.slice();
+    const rot = rotationOf(A);
+    if (rot) {
+      const k = 1 - t + t * rot.r, ct = k * Math.cos(t * rot.th), st = k * Math.sin(t * rot.th);
+      return [ct, -st, st, ct];
+    }
+    return [1 - t + t * A[0], t * A[1], t * A[2], 1 - t + t * A[3]];
+  }
   const norm = (v) => Math.hypot(v[0], v[1]);
   const unit = (v) => { const n = norm(v); return n < EPS ? [1, 0] : [v[0] / n, v[1] / n]; };
 
@@ -366,8 +386,20 @@
     if (!opts.fromInput) inputs.forEach((inp, i) => { if (document.activeElement !== inp || opts.force) inp.value = fmt(S.A[i], 4).replace("−", "-"); });
     if (!opts.keepPreset) { $("preset").value = ""; $("presetNote").textContent = ""; }
     updateReadout();
+    updateAnimNote();
     updateURL();
     draw();
+  }
+
+  function updateAnimNote() {
+    const rot = rotationOf(S.A);
+    if (!rot) { $("animNote").textContent = "Slides the plane from the identity I to A, through (1−t)I + tA."; return; }
+    const deg = fmt(rot.th * 180 / Math.PI, 1);
+    const tdeg = rot.th < 0 ? `t·(${deg}°)` : `t·${deg}°`;
+    const scaled = !near(rot.r, 1, 1e-4);
+    $("animNote").textContent = scaled
+      ? `A rotates by ${deg}° and scales by ${fmt(rot.r)}, so the plane turns through ${tdeg} while its scale goes from 1 to ${fmt(rot.r)}.`
+      : `A is a rotation by ${deg}°, so the plane turns through ${tdeg} and keeps its size.`;
   }
 
   let urlTimer = 0;
