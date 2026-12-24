@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Videos | Kyle Bower</title>
   <meta name="description" content="Course videos for MAT148 and MAT223 by Kyle Bower, Department of Mathematics, University of Toronto.">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,203 +33,115 @@
           <button type="button" role="tab" id="tab-mat223" aria-controls="mat223" aria-selected="true">MAT223</button>
         </div>
 
-        <section class="tab-panel" role="tabpanel" id="mat148" aria-labelledby="tab-mat148" tabindex="0" hidden>
-          <h2>MAT148: Calculus I With Proofs</h2>
+        <section class="tab-panel course-videos playlist" role="tabpanel" id="mat148" aria-labelledby="tab-mat148" hidden>
           <!--
-            To add a video, put the .mp4 (and a .jpg poster frame) in the videos/ folder and copy this block into the .videos div of its topic section:
-            <figure class="video">
-              <figcaption>
-                <span class="video-title">Video Title</span>
-                <span class="video-meta">M:SS</span>
-              </figcaption>
-              <div class="video-frame">
-                <video controls preload="metadata" playsinline poster="videos/NAME.jpg">
-                  <source src="videos/NAME.mp4" type="video/mp4">
-                  <a href="videos/NAME.mp4">Download the video</a>
-                </video>
-              </div>
-            </figure>
-            For a YouTube video, use this inside .video-frame instead of the video element:
-            <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video title" loading="lazy" allowfullscreen></iframe>
+            Each video is one .vcard link: its id is its address (videos.html#mat148-limits-2), its href is the .mp4,
+            and its image is a 16:9 poster. To add one, copy an <li>, change those, the label, title and time,
+            and update the .count on its topic's tab.
           -->
-          <nav class="video-toc" aria-label="MAT148 topics">
-            <span class="video-toc-label">Topics</span>
-            <a href="#mat148-proof-techniques">Proof Techniques</a>
-            <a href="#mat148-limits">Limits</a>
-            <a href="#mat148-continuity">Continuity</a>
-            <a href="#mat148-derivatives">Derivatives</a>
-          </nav>
-
-          <section class="video-section" id="mat148-proof-techniques" aria-labelledby="mat148-proof-techniques-h">
-            <h3 id="mat148-proof-techniques-h">Proof Techniques</h3>
-            <div class="videos">
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">Proof by Induction</span>
-                  <span class="video-meta">2:02</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/proof-by-induction.jpg">
-                    <source src="videos/proof-by-induction.mp4?v=2" type="video/mp4">
-                    <a href="videos/proof-by-induction.mp4?v=2">Download the video</a>
-                  </video>
-                </div>
-              </figure>
+          <div class="course-banner calculus">
+            <svg class="plane" viewBox="-480 -150 960 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <g class="plane-graph">
+                <path class="plane-grid" d="M-1200 -600V600M-1140 -600V600M-1080 -600V600M-1020 -600V600M-960 -600V600M-900 -600V600M-840 -600V600M-780 -600V600M-720 -600V600M-660 -600V600M-600 -600V600M-540 -600V600M-480 -600V600M-420 -600V600M-360 -600V600M-300 -600V600M-240 -600V600M-180 -600V600M-120 -600V600M-60 -600V600M0 -600V600M60 -600V600M120 -600V600M180 -600V600M240 -600V600M300 -600V600M360 -600V600M420 -600V600M480 -600V600M540 -600V600M600 -600V600M660 -600V600M720 -600V600M780 -600V600M840 -600V600M900 -600V600M960 -600V600M1020 -600V600M1080 -600V600M1140 -600V600M1200 -600V600M-1200 -600H1200M-1200 -540H1200M-1200 -480H1200M-1200 -420H1200M-1200 -360H1200M-1200 -300H1200M-1200 -240H1200M-1200 -180H1200M-1200 -120H1200M-1200 -60H1200M-1200 0H1200M-1200 60H1200M-1200 120H1200M-1200 180H1200M-1200 240H1200M-1200 300H1200M-1200 360H1200M-1200 420H1200M-1200 480H1200M-1200 540H1200M-1200 600H1200"/>
+                <path class="plane-axes" d="M0 -600V600M-1200 0H1200"/>
+                <path class="plane-curve" d="M-270 641.2C-180.0 -180.0 -90.0 -90.0 0.0 -0.0C90.0 90.0 180.0 180.0 270.0 -641.2"/>
+                <g class="plane-tangent"><path d="M-105 0H105"/><path class="tip" d="M0 0h.01"/></g>
+              </g>
+            </svg>
+            <div class="course-banner-text">
+              <p class="course-code">MAT148</p>
+              <h2>Calculus I With Proofs</h2>
             </div>
+            <div class="sub-tabs sub-tabs-topics" role="tablist" aria-label="MAT148 topics">
+              <button type="button" role="tab" id="tab-mat148-proof-techniques" aria-controls="mat148-proof-techniques" aria-selected="true">Proof Techniques <span class="count">1</span></button>
+              <button type="button" role="tab" id="tab-mat148-limits" aria-controls="mat148-limits" aria-selected="false" tabindex="-1">Limits <span class="count">5</span></button>
+              <button type="button" role="tab" id="tab-mat148-continuity" aria-controls="mat148-continuity" aria-selected="false" tabindex="-1">Continuity <span class="count">3</span></button>
+              <button type="button" role="tab" id="tab-mat148-derivatives" aria-controls="mat148-derivatives" aria-selected="false" tabindex="-1">Derivatives <span class="count">3</span></button>
+            </div>
+          </div>
+
+          <section class="sub-panel" role="tabpanel" id="mat148-proof-techniques" aria-labelledby="tab-mat148-proof-techniques">
+            <ul class="vgrid vgrid-large">
+              <li><a class="vcard" id="mat148-proof-techniques-1" href="videos/proof-by-induction.mp4?v=2">
+                  <span class="vcard-thumb"><img src="videos/proof-by-induction.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Proof Techniques 1</span><span class="vcard-time">2:02</span></span>
+                  <span class="vcard-title">Proof by Induction</span>
+              </a></li>
+            </ul>
           </section>
 
-          <section class="video-section" id="mat148-limits" aria-labelledby="mat148-limits-h">
-            <h3 id="mat148-limits-h">Limits</h3>
-            <div class="videos">
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">The Epsilon&ndash;Delta Definition of a Limit</span>
-                  <span class="video-meta">2:17</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/epsilon-delta-definition.jpg?v=3">
-                    <source src="videos/epsilon-delta-definition.mp4?v=3" type="video/mp4">
-                    <a href="videos/epsilon-delta-definition.mp4?v=3">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">First Epsilon&ndash;Delta Proof</span>
-                  <span class="video-meta">2:11</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/first-epsilon-delta-proofs.jpg?v=2">
-                    <source src="videos/first-epsilon-delta-proofs.mp4?v=3" type="video/mp4">
-                    <a href="videos/first-epsilon-delta-proofs.mp4?v=3">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">Harder Epsilon&ndash;Delta Proof</span>
-                  <span class="video-meta">2:41</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/harder-epsilon-delta-proofs.jpg?v=2">
-                    <source src="videos/harder-epsilon-delta-proofs.mp4?v=4" type="video/mp4">
-                    <a href="videos/harder-epsilon-delta-proofs.mp4?v=4">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">When a Limit Does Not Exist</span>
-                  <span class="video-meta">2:49</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/limit-does-not-exist.jpg?v=2">
-                    <source src="videos/limit-does-not-exist.mp4?v=3" type="video/mp4">
-                    <a href="videos/limit-does-not-exist.mp4?v=3">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">Infinite Limits</span>
-                  <span class="video-meta">2:10</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/infinite-limits.jpg">
-                    <source src="videos/infinite-limits.mp4" type="video/mp4">
-                    <a href="videos/infinite-limits.mp4">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-            </div>
+          <section class="sub-panel" role="tabpanel" id="mat148-limits" aria-labelledby="tab-mat148-limits" hidden>
+            <ul class="vgrid vgrid-large">
+              <li><a class="vcard" id="mat148-limits-1" href="videos/epsilon-delta-definition.mp4?v=3">
+                  <span class="vcard-thumb"><img src="videos/epsilon-delta-definition.jpg?v=3" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Limits 1</span><span class="vcard-time">2:17</span></span>
+                  <span class="vcard-title">The Epsilon&ndash;Delta Definition of a Limit</span>
+              </a></li>
+              <li><a class="vcard" id="mat148-limits-2" href="videos/first-epsilon-delta-proofs.mp4?v=3">
+                  <span class="vcard-thumb"><img src="videos/first-epsilon-delta-proofs.jpg?v=2" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Limits 2</span><span class="vcard-time">2:11</span></span>
+                  <span class="vcard-title">First Epsilon&ndash;Delta Proof</span>
+              </a></li>
+              <li><a class="vcard" id="mat148-limits-3" href="videos/harder-epsilon-delta-proofs.mp4?v=4">
+                  <span class="vcard-thumb"><img src="videos/harder-epsilon-delta-proofs.jpg?v=2" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Limits 3</span><span class="vcard-time">2:41</span></span>
+                  <span class="vcard-title">Harder Epsilon&ndash;Delta Proof</span>
+              </a></li>
+              <li><a class="vcard" id="mat148-limits-4" href="videos/limit-does-not-exist.mp4?v=3">
+                  <span class="vcard-thumb"><img src="videos/limit-does-not-exist.jpg?v=2" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Limits 4</span><span class="vcard-time">2:49</span></span>
+                  <span class="vcard-title">When a Limit Does Not Exist</span>
+              </a></li>
+              <li><a class="vcard" id="mat148-limits-5" href="videos/infinite-limits.mp4">
+                  <span class="vcard-thumb"><img src="videos/infinite-limits.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Limits 5</span><span class="vcard-time">2:10</span></span>
+                  <span class="vcard-title">Infinite Limits</span>
+              </a></li>
+            </ul>
           </section>
 
-          <section class="video-section" id="mat148-continuity" aria-labelledby="mat148-continuity-h">
-            <h3 id="mat148-continuity-h">Continuity</h3>
-            <div class="videos">
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">Continuity</span>
-                  <span class="video-meta">1:50</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/continuity.jpg">
-                    <source src="videos/continuity.mp4" type="video/mp4">
-                    <a href="videos/continuity.mp4">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">The Extreme Value Theorem</span>
-                  <span class="video-meta">1:53</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/extreme-value-theorem.jpg">
-                    <source src="videos/extreme-value-theorem.mp4" type="video/mp4">
-                    <a href="videos/extreme-value-theorem.mp4">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">The Intermediate Value Theorem</span>
-                  <span class="video-meta">1:49</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/intermediate-value-theorem.jpg">
-                    <source src="videos/intermediate-value-theorem.mp4" type="video/mp4">
-                    <a href="videos/intermediate-value-theorem.mp4">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-            </div>
+          <section class="sub-panel" role="tabpanel" id="mat148-continuity" aria-labelledby="tab-mat148-continuity" hidden>
+            <ul class="vgrid vgrid-large">
+              <li><a class="vcard" id="mat148-continuity-1" href="videos/continuity.mp4">
+                  <span class="vcard-thumb"><img src="videos/continuity.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Continuity 1</span><span class="vcard-time">1:50</span></span>
+                  <span class="vcard-title">Continuity</span>
+              </a></li>
+              <li><a class="vcard" id="mat148-continuity-2" href="videos/extreme-value-theorem.mp4">
+                  <span class="vcard-thumb"><img src="videos/extreme-value-theorem.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Continuity 2</span><span class="vcard-time">1:53</span></span>
+                  <span class="vcard-title">The Extreme Value Theorem</span>
+              </a></li>
+              <li><a class="vcard" id="mat148-continuity-3" href="videos/intermediate-value-theorem.mp4">
+                  <span class="vcard-thumb"><img src="videos/intermediate-value-theorem.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Continuity 3</span><span class="vcard-time">1:49</span></span>
+                  <span class="vcard-title">The Intermediate Value Theorem</span>
+              </a></li>
+            </ul>
           </section>
 
-          <section class="video-section" id="mat148-derivatives" aria-labelledby="mat148-derivatives-h">
-            <h3 id="mat148-derivatives-h">Derivatives</h3>
-            <div class="videos">
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">The Definition of the Derivative</span>
-                  <span class="video-meta">1:58</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/derivative-definition.jpg">
-                    <source src="videos/derivative-definition.mp4" type="video/mp4">
-                    <a href="videos/derivative-definition.mp4">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">Rolle&rsquo;s Theorem</span>
-                  <span class="video-meta">1:57</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/rolles-theorem.jpg">
-                    <source src="videos/rolles-theorem.mp4" type="video/mp4">
-                    <a href="videos/rolles-theorem.mp4">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-              <figure class="video">
-                <figcaption>
-                  <span class="video-title">The Mean Value Theorem</span>
-                  <span class="video-meta">2:14</span>
-                </figcaption>
-                <div class="video-frame">
-                  <video controls preload="metadata" playsinline poster="videos/mean-value-theorem.jpg">
-                    <source src="videos/mean-value-theorem.mp4" type="video/mp4">
-                    <a href="videos/mean-value-theorem.mp4">Download the video</a>
-                  </video>
-                </div>
-              </figure>
-            </div>
+          <section class="sub-panel" role="tabpanel" id="mat148-derivatives" aria-labelledby="tab-mat148-derivatives" hidden>
+            <ul class="vgrid vgrid-large">
+              <li><a class="vcard" id="mat148-derivatives-1" href="videos/derivative-definition.mp4">
+                  <span class="vcard-thumb"><img src="videos/derivative-definition.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Derivatives 1</span><span class="vcard-time">1:58</span></span>
+                  <span class="vcard-title">The Definition of the Derivative</span>
+              </a></li>
+              <li><a class="vcard" id="mat148-derivatives-2" href="videos/rolles-theorem.mp4">
+                  <span class="vcard-thumb"><img src="videos/rolles-theorem.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Derivatives 2</span><span class="vcard-time">1:57</span></span>
+                  <span class="vcard-title">Rolle&rsquo;s Theorem</span>
+              </a></li>
+              <li><a class="vcard" id="mat148-derivatives-3" href="videos/mean-value-theorem.mp4">
+                  <span class="vcard-thumb"><img src="videos/mean-value-theorem.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                  <span class="vcard-meta"><span class="vcard-label">Derivatives 3</span><span class="vcard-time">2:14</span></span>
+                  <span class="vcard-title">The Mean Value Theorem</span>
+              </a></li>
+            </ul>
           </section>
         </section>
 
-        <section class="tab-panel" role="tabpanel" id="mat223" aria-labelledby="tab-mat223">
+        <section class="tab-panel course-videos" role="tabpanel" id="mat223" aria-labelledby="tab-mat223">
           <!--
             Each video is one .vcard link: its id is its address (videos.html#activity-4-3), its href is the .mp4,
             and its image is a 16:9 poster. To add one, copy an <li> and change those, the label, title and time.
@@ -255,7 +167,7 @@
             </div>
           </div>
 
-          <section class="sub-panel" role="tabpanel" id="key-ideas" aria-labelledby="tab-key-ideas">
+          <section class="sub-panel playlist" role="tabpanel" id="key-ideas" aria-labelledby="tab-key-ideas">
             <p class="sub-lede">The main ideas of the course, each in under four minutes.</p>
             <ul class="vgrid vgrid-large">
               <li><a class="vcard" id="key-idea-1" href="videos/row-reduction.mp4?v=2">
@@ -345,7 +257,7 @@
             </ul>
           </section>
 
-          <section class="sub-panel" role="tabpanel" id="lecture-activities" aria-labelledby="tab-lecture-activities" hidden>
+          <section class="sub-panel playlist" role="tabpanel" id="lecture-activities" aria-labelledby="tab-lecture-activities" hidden>
             <p class="sub-lede">Worked solutions to the lecture activities. Try each activity before you watch.</p>
             <div class="chapters">
               <div class="chapter-rail" role="tablist" aria-label="Chapters" aria-orientation="vertical">
@@ -844,7 +756,7 @@
     (function () {
       // Tabs, which can sit inside other tabs. MAT223 and Key Ideas open by default.
       // Every tab panel, topic and video has an address: videos.html#mat148,
-      // #lecture-activities, #activities-4, #activity-4-3, #key-idea-10.
+      // #mat148-limits, #mat148-limits-2, #lecture-activities, #activities-4, #activity-4-3, #key-idea-10.
       function panelOf(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
 
       function select(tab) {
@@ -889,9 +801,9 @@
 
       function text(card, part) { return card.querySelector('.vcard-' + part).textContent; }
 
-      // Neighbours stay within Key Ideas or within Lecture Activities.
+      // Neighbours stay within MAT148, Key Ideas or Lecture Activities.
       function neighbour(card, step) {
-        var all = Array.prototype.slice.call(card.closest('.sub-panel').querySelectorAll('.vcard'));
+        var all = Array.prototype.slice.call(card.closest('.playlist').querySelectorAll('.vcard'));
         return all[all.indexOf(card) + step] || null;
       }
 

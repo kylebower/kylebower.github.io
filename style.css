@@ -248,34 +248,10 @@ table.courses th:nth-child(2) { width: 16%; }
 .tab-panel h2 { border-bottom: 0; margin-top: 1.5rem; }
 .tab-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* Topic list at the top of a course tab */
-.video-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.25rem; margin: 0 0 1rem; padding: .75rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.video-toc-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
-.video-toc a { text-decoration: none; font-weight: 500; }
-.video-toc a:hover { text-decoration: underline; }
-
-/* A topic section: heading, then its videos two to a row (one on phones). */
-.video-section { scroll-margin-top: 80px; }
-.video-section h3 { font-size: 1.35rem; margin: 2.5rem 0 1.1rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); }
-.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-.videos .placeholder { grid-column: 1 / -1; margin: 0; }
-.video { margin: 0; }
-@media (max-width: 760px) { .videos { grid-template-columns: minmax(0, 1fr); } }
-.video-frame { aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #000; }
-.video-frame iframe, .video-frame video { display: block; width: 100%; height: 100%; border: 0; }
-.video figcaption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: .6rem;
-}
-.video-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
-.video-meta { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-/* ---------- MAT223 videos ---------- */
-#mat223 { --gold: #ffc94d; --sky: #58b0ff; --coral: #ff7b8a; --night: #0d1424; margin-top: 1.5rem; }
-.tab-panel, #mat223 .sub-panel, #mat223 .chapter, .vcard { scroll-margin-top: 80px; }
+/* ---------- Course videos ---------- */
+.course-videos { --gold: #ffc94d; --sky: #58b0ff; --coral: #ff7b8a; --night: #0d1424; margin-top: 1.5rem; }
+.tab-panel, .sub-panel, .chapter, .vcard { scroll-margin-top: 80px; }
+.sub-panel { scroll-margin-top: 320px; }  /* leaves the banner and its tabs in view */
 
 /* Banner: a coordinate grid that a matrix moves when you change tabs */
 .course-banner {
@@ -321,6 +297,20 @@ table.courses th:nth-child(2) { width: 16%; }
 .sub-tabs [aria-selected="true"]:focus-visible { outline-color: var(--accent); }
 .count { margin-left: .3rem; font-weight: 500; opacity: .7; font-variant-numeric: tabular-nums; }
 
+/* MAT148 banner: y = x^3/6 - x with its tangent line at x = --x, which slides when you change topics */
+@property --x { syntax: "<number>"; inherits: true; initial-value: 0; }
+.calculus { --x: -2.5; transition: --x 1.3s cubic-bezier(.6, 0, .2, 1); }
+.calculus:has(#tab-mat148-limits[aria-selected="true"]) { --x: -1; }
+.calculus:has(#tab-mat148-continuity[aria-selected="true"]) { --x: .4; }
+.calculus:has(#tab-mat148-derivatives[aria-selected="true"]) { --x: 1.41421; }
+@starting-style { .calculus { --x: -3.2; } }
+.plane-graph { transform: translate(235px, -5px); }
+.calculus .plane-grid { stroke: rgba(88,176,255,.16); }
+.plane .plane-curve { stroke: var(--sky); stroke-width: 3; }
+.plane-tangent { transform: matrix(1, calc(1 - var(--x) * var(--x) / 2), 0, 1, calc(60 * var(--x)), calc(60 * var(--x) - 10 * var(--x) * var(--x) * var(--x))); }
+.plane-tangent path { stroke: var(--gold); stroke-width: 3; stroke-linecap: round; }
+.plane-tangent .tip { stroke: var(--coral); stroke-width: 12; }
+
 .sub-lede { margin: 1.75rem 0; color: var(--muted); font-size: 1.05rem; }
 
 /* Video cards */
@@ -350,6 +340,7 @@ table.courses th:nth-child(2) { width: 16%; }
 .vcard-time { color: var(--muted); }
 .vcard-label { font-weight: 600; color: #00708f; }
 .vcard-title { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.15rem; line-height: 1.3; color: var(--navy); }
+.sub-panel > .vgrid:first-child { margin-top: 2rem; }
 .vgrid-large { gap: 2.5rem 1.75rem; }
 .vgrid-large .vcard-title { font-size: 1.4rem; }
 .vcard-sub { display: block; margin-top: .1rem; color: var(--muted); font-size: .97rem; }
@@ -406,6 +397,11 @@ table.courses th:nth-child(2) { width: 16%; }
   .plane-moving { transform: translate(165px, -45px) matrix(1.1, -.27, -.42, .88, 0, 0); }
   .course-banner:has(#tab-lecture-activities[aria-selected="true"]) .plane-moving { transform: translate(185px, -45px) matrix(.75, -.5, .5, .75, 0, 0); }
   .sub-tabs [role="tab"] { flex: 1 1 auto; padding: .85rem .6rem; font-size: .98rem; }
+  .sub-tabs-topics { display: grid; grid-template-columns: repeat(2, 1fr); padding-bottom: 1.1rem; margin: 8.5rem 0 0; }
+  .sub-tabs-topics [role="tab"] { border-radius: 9px; padding: .85rem .3rem; font-size: .92rem; white-space: nowrap; }
+  .plane-graph { transform: translate(8px, 5px) scale(.56); }
+  .plane-tangent path:first-child { transform: scaleX(.45); }
+  .sub-panel { scroll-margin-top: 500px; }
   .vgrid { grid-template-columns: minmax(0, 1fr); }
   .chapters { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .chapter-rail { position: static; display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
@@ -418,6 +414,6 @@ table.courses th:nth-child(2) { width: 16%; }
   .vcard-thumb::after, .vcard:hover .vcard-thumb::after { top: auto; left: calc(.6rem + 14px); bottom: calc(.6rem + 11px); width: 13px; height: 16px; opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .plane-moving, .vcard-thumb, .vcard-thumb img, .vcard-thumb::before, .vcard-thumb::after { transition: none; }
+  .calculus, .plane-moving, .vcard-thumb, .vcard-thumb img, .vcard-thumb::before, .vcard-thumb::after { transition: none; }
   .theater[open] { animation: none; }
 }
