@@ -939,6 +939,38 @@
         });
       }
 
+      // Keep the screen on while any video on the page is playing. The videos have
+      // no sound, and phones may let the screen lock during a silent video.
+      // The browser drops the lock when the page is hidden, so ask again on return.
+      var lock = null, asking = false;
+
+      function isPlaying(v) { return !v.paused && !v.ended; }
+
+      function keepAwake() {
+        if (!('wakeLock' in navigator)) return;
+        var wanted = document.visibilityState === 'visible' &&
+          Array.prototype.some.call(document.querySelectorAll('video'), isPlaying);
+        if (!wanted) {
+          if (lock) { lock.release().catch(function () {}); lock = null; }
+        } else if (!lock && !asking) {
+          asking = true;
+          navigator.wakeLock.request('screen').then(function (l) {
+            asking = false;
+            lock = l;
+            l.addEventListener('release', function () {
+              if (lock === l) { lock = null; keepAwake(); }
+            });
+            keepAwake();   // the video may have stopped in the meantime
+          }, function () { asking = false; });   // refused, for example in battery saver
+        }
+      }
+
+      // Media events don't bubble, so listen while they travel down.
+      ['play', 'playing', 'pause', 'ended', 'emptied'].forEach(function (type) {
+        document.addEventListener(type, keepAwake, true);
+      });
+      document.addEventListener('visibilitychange', keepAwake);
+
       function showFromHash() {
         var target = document.getElementById(location.hash.slice(1));
         if (!target || !target.closest('[role="tabpanel"]')) return;
